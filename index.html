@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Battle Login</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background:
+    linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.85)),
+    url("https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1400");
+    background-size: cover;
+    background-position: center;
+    color: white;
+}
+
+.login-box {
+    width: 90%;
+    max-width: 400px;
+    padding: 40px 30px;
+    background: rgba(15,15,15,.92);
+    border: 2px solid #ff6a00;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 0 30px #ff4500;
+}
+
+.logo {
+    font-size: 45px;
+    margin-bottom: 10px;
+}
+
+h1 {
+    color: #ff6a00;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #bbb;
+    margin-bottom: 30px;
+}
+
+.input-box {
+    margin-bottom: 20px;
+}
+
+.input-box input {
+    width: 100%;
+    padding: 15px;
+    background: #252525;
+    border: 1px solid #555;
+    border-radius: 8px;
+    color: white;
+    outline: none;
+    font-size: 15px;
+}
+
+.input-box input:focus {
+    border-color: #ff6a00;
+    box-shadow: 0 0 10px #ff6a00;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(90deg,#ff4500,#ff9d00);
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.login-btn:hover {
+    transform: scale(1.04);
+    box-shadow: 0 0 20px #ff6a00;
+}
+
+.message {
+    margin-top: 20px;
+    color: #ffae42;
+    min-height: 22px;
+}
+
+.note {
+    color: #999;
+    font-size: 12px;
+    margin-top: 25px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="login-box">
+
+    <div class="logo">🔥</div>
+
+    <h1>BATTLE ZONE</h1>
+
+    <p class="subtitle">ENTER THE BATTLEFIELD</p>
+
+    <form id="loginForm">
+
+        <div class="input-box">
+            <input
+            type="text"
+            id="username"
+            placeholder="Enter Player Name"
+            required>
+        </div>
+
+        <div class="input-box">
+            <input
+            type="password"
+            id="password"
+            placeholder="Enter Demo Password"
+            required>
+        </div>
+
+        <button class="login-btn" type="submit">
+            LOGIN NOW
+        </button>
+
+    </form>
+
+    <p class="message" id="message"></p>
+
+    <p class="note">
+        Demo login only. No credentials are saved.
+    </p>
+
+</div>
+
+<script>
+const form = document.getElementById("loginForm");
+
+form.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const username =
+    document.getElementById("username").value.trim();
+
+    if (username.length < 3) {
+        document.getElementById("message").textContent =
+        "Player name must have 3 characters!";
+        return;
+    }
+
+    document.getElementById("message").textContent =
+    "Welcome to Battle Zone, " + username + "! 🔥";
+
+    form.reset();
+});
+</script>
+
+</body>
+</html>
